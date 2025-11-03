@@ -95,6 +95,12 @@ def main():
     else:
         logger.debug("LLM API key configured successfully.")
 
+    # Check if LLM APP key is configured
+    llm_app_key = os.environ.get(CONSTANTS.ENV_LLM_APP_KEY)
+    # LLM APP key is optional, so just log if it's set
+    if llm_app_key:
+        logger.debug("LLM APP key configured successfully.")
+
     # Log the configured endpoint
     endpoint = os.environ.get(CONSTANTS.ENV_ENDPOINT, CONSTANTS.API_BASE_URL)
     logger.debug(f"Using endpoint: {endpoint}")

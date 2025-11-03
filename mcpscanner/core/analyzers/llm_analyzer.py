@@ -94,6 +94,7 @@ class LLMAnalyzer(BaseAnalyzer):
                 self.logger.debug("Bedrock: Using AWS credentials (profile/IAM/session)")
 
         # Store configuration for per-request usage
+        self._app_key = config.llm_provider_app_key
         self._base_url = config.llm_base_url
         self._api_version = config.llm_api_version
         self._max_tokens = config.llm_max_tokens
@@ -502,6 +503,9 @@ class LLMAnalyzer(BaseAnalyzer):
                 # If not set, Bedrock will use AWS credentials (profile/IAM role)
                 if self._api_key:
                     request_params["api_key"] = self._api_key
+
+                if self._app_key:
+                    request_params["user"] = f'{{"appkey": "{self._app_key}"}}'
 
                 # Add base URL if configured (for Azure OpenAI or custom endpoints)
                 if self._base_url:

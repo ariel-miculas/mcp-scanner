@@ -45,6 +45,7 @@ class Config:
         api_key: str = None,
         endpoint_url: Optional[str] = None,
         llm_provider_api_key: str = None,
+        llm_provider_app_key: str = None,
         llm_model: str = None,
         llm_max_tokens: int = None,
         llm_temperature: float = None,
@@ -68,6 +69,7 @@ class Config:
             endpoint_url (Optional[str], optional): The API endpoint URL to use. Overrides the default.
 
             llm_provider_api_key (str, optional): API key for LLM provider (OpenAI, Anthropic, etc.).
+            llm_provider_app_key (str, optional): app key for LLM provider
             llm_model (str, optional): The LLM model to use for LiteLLM analyzer. Defaults from constants.
             llm_base_url (str, optional): Custom base URL for LLM API (for custom endpoints).
             llm_max_tokens (int, optional): Maximum tokens for LLM responses. Defaults from constants.
@@ -86,6 +88,7 @@ class Config:
         self._api_key = api_key
         self._endpoint_url = endpoint_url
         self._llm_provider_api_key = llm_provider_api_key
+        self._llm_provider_app_key = llm_provider_app_key
         self._llm_model = llm_model or CONSTANTS.DEFAULT_LLM_MODEL
         self._llm_max_tokens = llm_max_tokens or CONSTANTS.DEFAULT_LLM_MAX_TOKENS
         self._llm_temperature = (
@@ -133,6 +136,15 @@ class Config:
             Optional[str]: The LLM provider API key (OpenAI, Anthropic, Google, etc.).
         """
         return self._llm_provider_api_key
+
+    @property
+    def llm_provider_app_key(self) -> Optional[str]:
+        """Get the LLM provider app key.
+
+        Returns:
+            Optional[str]: The LLM provider app key.
+        """
+        return self._llm_provider_app_key
 
     @property
     def llm_model(self) -> str:

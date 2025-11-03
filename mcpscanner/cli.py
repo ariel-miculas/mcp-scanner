@@ -67,6 +67,7 @@ def _build_config(
     llm_base_url = os.environ.get("MCP_SCANNER_LLM_BASE_URL")
     llm_api_version = os.environ.get("MCP_SCANNER_LLM_API_VERSION")
     llm_model = os.environ.get("MCP_SCANNER_LLM_MODEL")
+    llm_app_key = os.environ.get("MCP_SCANNER_LLM_APP_KEY")
     llm_timeout = os.environ.get("MCP_SCANNER_LLM_TIMEOUT")
     endpoint_url = endpoint_url or _get_endpoint_from_env()
 
@@ -77,6 +78,7 @@ def _build_config(
             llm_api_key if AnalyzerEnum.LLM in selected_analyzers else ""
         ),
         "llm_model": llm_model if AnalyzerEnum.LLM in selected_analyzers else "",
+        "llm_provider_app_key": llm_app_key if AnalyzerEnum.LLM in selected_analyzers else "",
     }
 
     if llm_base_url:

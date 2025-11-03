@@ -35,6 +35,7 @@ load_dotenv()
 API_KEY = os.environ.get(CONSTANTS.ENV_API_KEY, "")
 ENDPOINT_URL = os.environ.get(CONSTANTS.ENV_ENDPOINT, CONSTANTS.API_BASE_URL)
 LLM_API_KEY = os.environ.get(CONSTANTS.ENV_LLM_API_KEY, "")
+LLM_APP_KEY = os.environ.get(CONSTANTS.ENV_LLM_APP_KEY, "")
 LLM_MODEL = os.environ.get(CONSTANTS.ENV_LLM_MODEL, CONSTANTS.DEFAULT_LLM_MODEL)
 
 # AWS Bedrock configuration
@@ -103,7 +104,7 @@ def _validate_api_config(
                 )
 
 
-def _prepare_scanner_config(analyzers: List[AnalyzerEnum]) -> tuple[str, str, str, str, str, str]:
+def _prepare_scanner_config(analyzers: List[AnalyzerEnum]) -> tuple[str, str, str, str, str, str, str]:
     """Prepare scanner configuration based on scan requirements.
 
     Args:
@@ -120,6 +121,7 @@ def _prepare_scanner_config(analyzers: List[AnalyzerEnum]) -> tuple[str, str, st
 
     api_key_to_use = API_KEY
     llm_api_key_to_use = LLM_API_KEY
+    llm_app_key_to_use = LLM_APP_KEY
     endpoint_url = ENDPOINT_URL
     aws_region_to_use = AWS_REGION
     aws_session_token_to_use = AWS_SESSION_TOKEN
@@ -139,7 +141,7 @@ def _prepare_scanner_config(analyzers: List[AnalyzerEnum]) -> tuple[str, str, st
         aws_session_token_to_use = ""
         aws_profile_to_use = ""
 
-    return api_key_to_use, endpoint_url, llm_api_key_to_use, aws_region_to_use, aws_session_token_to_use, aws_profile_to_use
+    return api_key_to_use, endpoint_url, llm_api_key_to_use, llm_app_key_to_use, aws_region_to_use, aws_session_token_to_use, aws_profile_to_use
 
 
 def create_default_scanner_factory() -> ScannerFactory:
@@ -163,11 +165,12 @@ def create_default_scanner_factory() -> ScannerFactory:
         Raises:
             HTTPException: If API scan is requested but config is invalid.
         """
-        api_key, endpoint_url, llm_api_key, aws_region, aws_session_token, aws_profile = _prepare_scanner_config(analyzers)
+        api_key, endpoint_url, llm_api_key, llm_app_key, aws_region, aws_session_token, aws_profile = _prepare_scanner_config(analyzers)
         config = Config(
             api_key=api_key,
             endpoint_url=endpoint_url,
             llm_provider_api_key=llm_api_key,
+            llm_provider_app_key=llm_app_key,
             llm_model=LLM_MODEL,
             aws_region_name=aws_region,
             aws_session_token=aws_session_token,

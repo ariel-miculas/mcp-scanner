@@ -66,6 +66,9 @@ class MCPScannerConstants:
     ENV_LLM_API_KEY: str = os.getenv(
         "MCP_SCANNER_ENV_LLM_API_KEY_NAME", "MCP_SCANNER_LLM_API_KEY"
     )
+    ENV_LLM_APP_KEY: str = os.getenv(
+        "MCP_SCANNER_ENV_LLM_APP_KEY_NAME", "MCP_SCANNER_LLM_APP_KEY"
+    )
     ENV_LLM_MODEL: str = os.getenv(
         "MCP_SCANNER_ENV_LLM_MODEL_NAME", "MCP_SCANNER_LLM_MODEL"
     )
